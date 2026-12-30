@@ -3,26 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'">
-<meta name="robots" content="noindex">
-<title>Contract Reminder: calendar test</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Contracts &amp; Subscriptions</title>
+<meta name="description" content="Cancellation deadlines, calendar reminders, monthly costs and the German cancellation letter. Everything stays on your device.">
+<meta name="theme-color" content="#eceff5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12151d" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Contracts">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <main>
-  <h1>Calendar test</h1>
-  <p id="mode"></p>
-  <p>Each button tries to add a test entry that starts in 10 minutes, with an alert 5 minutes before and one at the start.</p>
-  <button type="button" id="a">Test A: share</button>
-  <button type="button" id="b">Test B: open file</button>
-  <button type="button" id="c">Test C: download file</button>
-  <p id="out" role="status"></p>
+  <h1 id="title" tabindex="-1"></h1>
+  <div id="update" class="card banner noprint" hidden><span>A new version is available.</span><button type="button" id="updateBtn">Update</button></div>
+  <div id="demo" class="card banner noprint" hidden><span>Example data. Nothing here is saved.</span><button type="button" id="demoEnd">Close</button></div>
+  <p id="blocked" class="card note" hidden>This browser can't save data, so your entries will be lost when you close the app.</p>
+  <div id="view"></div>
 </main>
+<nav class="noprint" aria-label="Pages">
+  <button type="button" data-page="home">Deadlines</button><button type="button" data-page="costs">Costs</button><button type="button" data-page="more">Backup</button>
+</nav>
+<div id="toast" class="noprint" role="status" hidden></div>
+<script src="terms.js"></script>
 <script src="calendar.js"></script>
-<script src="test.js"></script>
+<script src="letter.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
