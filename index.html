@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'">
+<meta name="robots" content="noindex">
+<title>Contract Reminder: calendar test</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Contracts">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <h1>Calendar test</h1>
+  <p id="mode"></p>
+  <p>Each button tries to add a test entry that starts in 10 minutes, with an alert 5 minutes before and one at the start.</p>
+  <button type="button" id="a">Test A: share</button>
+  <button type="button" id="b">Test B: open file</button>
+  <button type="button" id="c">Test C: download file</button>
+  <p id="out" role="status"></p>
+</main>
+<script src="calendar.js"></script>
+<script src="test.js"></script>
+</body>
+</html>
